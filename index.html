@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blood Donation</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<h1>التبرع بالدم</h1>
+
+<form id="donorForm">
+  <input type="text" id="name" placeholder="الاسم" required />
+  <input type="text" id="blood" placeholder="فصيلة الدم" required />
+  <input type="text" id="phone" placeholder="رقم الهاتف" required />
+  <button type="submit">تسجيل متبرع</button>
+</form>
+
+<hr>
+
+<h2>قائمة المتبرعين</h2>
+<div id="donorsList"></div>
+
+<!-- Firebase Config -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBSd6NrvhC5crI2GJU5qML2EUsFKjujUZE",
+    authDomain: "blooddonation-871a1.firebaseapp.com",
+    projectId: "blooddonation-871a1",
+    storageBucket: "blooddonation-871a1.firebasestorage.app",
+    messagingSenderId: "1099414340502",
+    appId: "1:1099414340502:web:3e157d9d6aabd1cad113b7",
+    measurementId: "G-ZL9NJ8T7KB"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.db = db;
+</script>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
